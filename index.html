@@ -96,6 +96,16 @@ function endRun(){
  }else if(!runs)screen("Game over",`You reached ${score} of ${L[lv].t} points.`,"Retry level",startLevel);
  else newRun("New run.");
 }
+$("climb").onclick=()=>{
+ if(busy)return;
+ busy=true;ui("Climbing…");beep(300,600);
+ const slip=Math.random()*100<risk();
+ setTimeout(()=>{
+  if(slip&&shield){shield=false;busy=false;beep(900,450,.4,"triangle");ui("Shield used! You held on at the same height. "+rollWind())}
+  else if(slip){fall=performance.now();ui("You fell! Unbanked points lost.");beep(500,60,.8,"sawtooth");setTimeout(endRun,1200)}
+  else{step++;busy=false;beep(600,900,.1);ui("Safe! "+rollWind())}
+ },450);
+};
 </script>
 </body>
 </html>
