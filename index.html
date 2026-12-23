@@ -41,5 +41,13 @@ button:disabled{opacity:.45}
 </footer>
 <div id="screen"></div>
 </main>
+<script>
+const L=[
+{n:"Green Hills",r:10,up:3,m:.2,t:700,sky:"#9fdcff",far:"#8fd16b",rock:"#4f9d45"},
+{n:"Stormy Cliffs",r:15,up:5,m:.4,t:900,sky:"#5b6b8c",far:"#48546f",rock:"#343c52"},
+{n:"Volcano Peak",r:20,up:7,m:.8,t:1200,sky:"#ff9a5a",far:"#8c3b3b",rock:"#4a2431"}];
+const $=id=>document.getElementById(id),cv=$("c"),g=cv.getContext("2d");
+let lv=0,score,runs,step,wind,shield,busy=true,y=0,fall=0,muted=false,ac;
+</script>
 </body>
 </html>
