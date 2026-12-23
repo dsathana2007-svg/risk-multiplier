@@ -83,6 +83,10 @@ function screen(title,text,label,fn){
  const b=s.querySelector("button");
  b.onclick=()=>{s.style.display="none";fn()};b.focus();
 }
+function startLevel(){
+ score=0;runs=5;shield=lv==2;
+ newRun(shield?"Your shield will stop one fall.":"Climb, or bank your points.");
+}
 </script>
 </body>
 </html>
