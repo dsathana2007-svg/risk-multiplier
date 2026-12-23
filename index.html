@@ -87,6 +87,15 @@ function startLevel(){
  score=0;runs=5;shield=lv==2;
  newRun(shield?"Your shield will stop one fall.":"Climb, or bank your points.");
 }
+function endRun(){
+ runs--;
+ if(score>=L[lv].t){
+  beep(400,1200,.6);
+  if(lv<2)screen("Level complete",`You collected ${score} points.`,"Next level",()=>{lv++;startLevel()});
+  else screen("Victory!",`You conquered Volcano Peak with ${score} points.`,"Play again",()=>{lv=0;startLevel()});
+ }else if(!runs)screen("Game over",`You reached ${score} of ${L[lv].t} points.`,"Retry level",startLevel);
+ else newRun("New run.");
+}
 </script>
 </body>
 </html>
