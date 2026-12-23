@@ -76,6 +76,13 @@ function newRun(msg){
  step=0;y=0;fall=0;busy=false;
  const w=rollWind();ui(w?msg+" "+w:msg);
 }
+function screen(title,text,label,fn){
+ busy=true;
+ const s=$("screen");s.style.display="flex";
+ s.innerHTML=`<h1>${title}</h1><p>${text}</p><button>${label}</button>`;
+ const b=s.querySelector("button");
+ b.onclick=()=>{s.style.display="none";fn()};b.focus();
+}
 </script>
 </body>
 </html>
