@@ -72,6 +72,10 @@ function rollWind(){
  if(wind)beep(200,500,.5,"sawtooth");
  return wind?"Wind gust! +10% risk on this step.":"";
 }
+function newRun(msg){
+ step=0;y=0;fall=0;busy=false;
+ const w=rollWind();ui(w?msg+" "+w:msg);
+}
 </script>
 </body>
 </html>
