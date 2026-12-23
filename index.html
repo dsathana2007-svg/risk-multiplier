@@ -67,6 +67,11 @@ function ui(msg){
  if(msg!==undefined)$("msg").textContent=msg;
  $("climb").disabled=$("bank").disabled=busy;
 }
+function rollWind(){
+ wind=lv==1&&Math.random()<.25;
+ if(wind)beep(200,500,.5,"sawtooth");
+ return wind?"Wind gust! +10% risk on this step.":"";
+}
 </script>
 </body>
 </html>
