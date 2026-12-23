@@ -124,6 +124,10 @@ function draw(t){
  const drift=calm?0:t/40;
  if(lv==0)dot(W*.18,H*.18,30,"#ffe45c");
  for(let i=0;i<3;i++){const x=(i*190+drift*(lv+1)/3)%(W+100)-50,cy=40+i*55;for(let k=0;k<3;k++)dot(x+k*22,cy-(k==1)*10,20,lv==1?"#8a96b0":lv==2?"#b96a5a":"#fff")}
+ const b=H*.85+y*8;
+ shape(l.far,[[0,H],[0,b-90],[W*.25,b-(lv?220:130)],[W*.45,b-70],[W*.65,b-(lv==2?300:150)],[W,b-60],[W,H]]);
+ if(lv==2){dot(W*.65,b-295,14,"#ffd23f");for(let i=0;i<8;i++)dot(W*.65+Math.sin(i*5)*30,b-300-(drift+i*17)%90,3,"#ffd23f")}
+ if(lv==1&&!calm){g.strokeStyle="#cde";for(let i=0;i<40;i++){const x=(i*97)%W,ry=(i*53+t/3)%H;g.beginPath();g.moveTo(x,ry);g.lineTo(x-(wind?14:4),ry+12);g.stroke()}}
  requestAnimationFrame(draw);
 }
 </script>
