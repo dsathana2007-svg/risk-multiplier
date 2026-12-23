@@ -112,6 +112,9 @@ $("bank").onclick=()=>{
  setTimeout(endRun,800);
 };
 $("mute").onclick=e=>{muted=!muted;e.target.textContent=muted?"Sound off":"Sound on"};
+function shape(color,pts){g.fillStyle=color;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.fill()}
+function dot(x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 </script>
 </body>
 </html>
