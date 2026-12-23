@@ -59,6 +59,14 @@ function beep(f,end,d=.18,type="square"){
  v.gain.setValueAtTime(.08,t);v.gain.exponentialRampToValueAtTime(.001,t+d);
  o.connect(v).connect(ac.destination);o.start();o.stop(t+d)}catch(e){}
 }
+function ui(msg){
+ const l=L[lv];
+ $("lvl").textContent=`${lv+1}. ${l.n}`;
+ $("score").textContent=`${score} / ${l.t} pts`;
+ $("stats").innerHTML=[["Multiplier","×"+mult().toFixed(1)],["Bank now",win()],["Fall risk",risk()+"%"],["Runs left",runs]].map(a=>`<span>${a[0]}<b>${a[1]}</b></span>`).join("");
+ if(msg!==undefined)$("msg").textContent=msg;
+ $("climb").disabled=$("bank").disabled=busy;
+}
 </script>
 </body>
 </html>
