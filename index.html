@@ -147,6 +147,12 @@ function draw(t){
  g.restore();
  requestAnimationFrame(draw);
 }
+score=0;runs=5;step=0;ui("");requestAnimationFrame(draw);
+function intro(){
+ screen("Risk Multiplier","Climb higher. Bank before you fall.","Start",()=>screen("How to play","Each level gives you 5 runs. Climb to raise your multiplier, but the fall risk rises too. Bank to keep the winnings from a 100-point stake. Reach the target to unlock the next level, or retry it. Virtual points only.","Start climbing",startLevel));
+ L.forEach((l,i)=>{const b=document.createElement("button");b.textContent=`Level ${i+1}: ${l.n}`;b.onclick=()=>{$("screen").style.display="none";lv=i;startLevel()};$("screen").append(b)});
+}
+intro();
 </script>
 </body>
 </html>
