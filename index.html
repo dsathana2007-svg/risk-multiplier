@@ -111,6 +111,7 @@ $("bank").onclick=()=>{
  busy=true;const p=win();score+=p;beep(700,1400,.3,"triangle");ui(`Banked ${p} points!`);
  setTimeout(endRun,800);
 };
+$("mute").onclick=e=>{muted=!muted;e.target.textContent=muted?"Sound off":"Sound on"};
 </script>
 </body>
 </html>
