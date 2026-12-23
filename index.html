@@ -12,6 +12,11 @@
 :root[data-theme="light"]{color-scheme:light;--panel:#fff8e7;--ink:#21304f}
 html,body{height:100%;margin:0}
 body{background:var(--panel);color:var(--ink);font:16px/1.4 "Trebuchet MS",system-ui,sans-serif}
+main{height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;position:relative}
+header,footer{padding:10px 12px}
+header{display:flex;justify-content:space-between;gap:8px;font-weight:bold}
+#stage{flex:1;min-height:0;position:relative}
+canvas{position:absolute;width:100%;height:100%}
 </style>
 </head>
 <body>
