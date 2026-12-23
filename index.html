@@ -48,6 +48,9 @@ const L=[
 {n:"Volcano Peak",r:20,up:7,m:.8,t:1200,sky:"#ff9a5a",far:"#8c3b3b",rock:"#4a2431"}];
 const $=id=>document.getElementById(id),cv=$("c"),g=cv.getContext("2d");
 let lv=0,score,runs,step,wind,shield,busy=true,y=0,fall=0,muted=false,ac;
+const risk=()=>Math.min(95,L[lv].r+L[lv].up*step+(wind?10:0));
+const mult=()=>1+L[lv].m*step;
+const win=()=>Math.round(100*mult());
 </script>
 </body>
 </html>
