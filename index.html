@@ -51,6 +51,14 @@ let lv=0,score,runs,step,wind,shield,busy=true,y=0,fall=0,muted=false,ac;
 const risk=()=>Math.min(95,L[lv].r+L[lv].up*step+(wind?10:0));
 const mult=()=>1+L[lv].m*step;
 const win=()=>Math.round(100*mult());
+function beep(f,end,d=.18,type="square"){
+ if(muted)return;
+ try{ac=ac||new AudioContext();ac.resume();
+ const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;
+ o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+d);
+ v.gain.setValueAtTime(.08,t);v.gain.exponentialRampToValueAtTime(.001,t+d);
+ o.connect(v).connect(ac.destination);o.start();o.stop(t+d)}catch(e){}
+}
 </script>
 </body>
 </html>
